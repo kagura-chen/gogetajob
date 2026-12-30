@@ -18,8 +18,8 @@ export function formatJob(job: Job, index?: number): string {
   let bodySummary = "";
   if (job.body) {
     const clean = job.body
+      .replace(/^ {0,3}#{1,6}[ \t]+/gm, "")
       .replace(/\r?\n/g, " ")
-      .replace(/#{1,6}\s*/g, "")
       .replace(/\s+/g, " ")
       .trim();
     if (clean.length > 0) {
